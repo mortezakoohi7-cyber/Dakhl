@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#080b14"><title>دخل‌وخرج خانواده</title>
+<link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icons/icon.svg"><link rel="apple-touch-icon" href="icons/icon-192.png">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<header><h1>✦ دخل‌وخرج خانواده</h1><div class="sub" id="sub"></div></header>
+<div class="wrap">
+<nav class="tabs" id="tabs"></nav>
+<section id="home" class="section active">
+<div class="row"><h2>نمای کلی</h2><button class="btn ghost" onclick="edit('S')">ویرایش عنوان و ارقام گزارش</button></div>
+<div class="grid" id="metrics"></div>
+<div class="card" style="margin-top:12px"><h2>هزینه‌ها به تفکیک دسته</h2><div id="categoryBars"></div></div>
+<div class="card" style="margin-top:12px"><h2>خلاصه وضعیت</h2><div id="summary"></div></div>
+</section>
+<section id="income" class="section"><div class="block" id="b-income"></div></section>
+<section id="expenses" class="section"><div class="block" id="b-expenses"></div></section>
+<section id="clients" class="section"><div class="block" id="b-clients"></div></section>
+<section id="debts" class="section">
+<div class="block" id="b-debts"></div>
+<div class="alert">مبالغ وام‌های بانکی به ریال است و با بدهی‌های تومانی جمع زده نمی‌شود.</div>
+<div class="block" id="b-loans"></div>
+</section>
+<section id="fund" class="section">
+<div class="row"><h2>صندوق ساختمان</h2><button class="btn ghost" onclick="edit('F')">ویرایش ارقام صندوق</button></div>
+<div class="grid" id="fundMetrics"></div><div class="alert" id="fundAlert"></div>
+<div class="block" id="b-fund"></div>
+</section>
+<div class="row" style="margin-top:18px"><div class="actions">
+<button class="btn ghost" onclick="exportData()">خروجی پشتیبان (JSON)</button>
+<button class="btn ghost" onclick="$('imp').click()">بازیابی از پشتیبان</button>
+<button class="btn ghost" onclick="window.print()">چاپ گزارش</button>
+<button class="btn danger" onclick="resetData()">پاک کردن همه داده‌ها</button></div>
+<span class="small muted">اطلاعات فقط در همین مرورگر ذخیره می‌شود؛ پشتیبان بگیرید.</span></div>
+<input type="file" id="imp" accept=".json,application/json" hidden onchange="importData(this)">
+<footer>این ابزار برای ثبت و نمایش اطلاعات است و جایگزین نظر حسابداری یا مشاوره مالی نیست.</footer>
+</div>
+<dialog id="dlg"><form id="frm" onsubmit="return saveItem(event)"><h2 id="dt"></h2><div id="df"></div>
+<div class="actions"><button class="btn primary" type="submit">ذخیره</button><button class="btn ghost" type="button" onclick="dlg.close()">انصراف</button></div></form></dialog>
+<script src="js/app.js"></script>
+</body>
+</html>
